@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: spencer-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: spencer-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # The browser (not the container) calls the API, so use the host URL.
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    depends_on:
+      - backend
